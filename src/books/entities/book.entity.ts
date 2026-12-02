@@ -18,6 +18,12 @@ export class Book {
   @Column({ type: 'int' })
   publishedYear: number;
 
+  @Column({ type: 'decimal', precision: 12, scale: 2, default: 0 })
+  price: number;
+
+  @Column({ type: 'int', default: 0 })
+  stock: number;
+
   @ManyToOne('Category', 'books', { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'category_id' })
   category: Category;

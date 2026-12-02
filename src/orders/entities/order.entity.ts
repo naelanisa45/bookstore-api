@@ -22,6 +22,24 @@ export class Order {
   @Column({ type: 'decimal', precision: 12, scale: 2, default: 0 })
   totalAmount: number;
 
+  @Column({ type: 'varchar', length: 50, unique: true })
+  orderNumber: string;
+
+  @Column({ type: 'varchar', length: 100 })
+  shippingRecipientName: string;
+
+  @Column({ type: 'varchar', length: 20 })
+  shippingPhone: string;
+
+  @Column({ type: 'text' })
+  shippingAddress: string;
+
+  @Column({ type: 'varchar', length: 100 })
+  shippingCity: string;
+
+  @Column({ type: 'varchar', length: 10 })
+  shippingPostalCode: string;
+
   @OneToMany('OrderItem', 'order')
   orderItems: OrderItem[];
 
